@@ -15,28 +15,24 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "ngx-build-plus:browser",
+          "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/simple-plugin-example",
+            "outputPath": { "base": "dist/simple-plugin-example", "browser": "" },
             "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets",
-              "src/version.json"
-            ],
-            "styles": [
-              "src/styles.scss"
-            ],
-            "scripts": []
+            "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                "src/version.json",
+                { "glob": "metadata.json", "input": ".", "output": "/" },
+                { "glob": "*.js", "input": "src/legacy", "output": "/" }
+              ],
               "budgets": [
                 {
                   "type": "initial",
@@ -49,60 +45,44 @@
                   "maximumError": "4kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "none"
             },
             "development": {
-              "buildOptimizer": false,
+              "browser": "src/main.local.ts",
+              "outputPath": { "base": "out-tsc/local", "browser": "" },
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                { "glob": "config.json", "input": "local", "output": "local" }
+              ],
               "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "ngx-build-plus:dev-server",
+          "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "browserTarget": "simple-plugin-example:build:production"
-            },
             "development": {
-              "browserTarget": "simple-plugin-example:build:development"
+              "buildTarget": "simple-plugin-example:build:development"
             }
           },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "ngx-build-plus:extract-i18n",
+          "builder": "@angular/build:extract-i18n",
           "options": {
-            "browserTarget": "simple-plugin-example:build"
+            "buildTarget": "simple-plugin-example:build"
           }
         },
         "test": {
-          "builder": "ngx-build-plus:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
-            ],
-            "styles": [
-              "src/styles.scss"
-            ],
-            "scripts": []
+            "tsConfig": "tsconfig.spec.json"
           }
         }
       }
     }
-  },
-  "cli": {
-    "analytics": "8b882746-9a94-44a7-a731-c6c85b19b71c"
   }
 }

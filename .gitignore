@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local credentials and generated plugin versions
+/local/config.json
+/src/version.json
+/src/environments/version.ts

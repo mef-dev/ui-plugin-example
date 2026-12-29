@@ -1,17 +1,15 @@
 {
-    "name": "SimplePluginExample",
-    "serviceType": "UI",
-    "description": "SimplePluginExample",
-    "dependencies": [],
-    "config":{
-      "routesUI":[
-        {
-            "lang":"en",
-            "routerLink":"test",
-            "label":"test"
-        }
-      ]
-    },
-    "externalUrl": null,
-    "configuration": null
-  }
+  "name": "SimplePluginExample",
+  "serviceType": "UI",
+  "artifactType": "JS",
+  "pluginUIName": "simple-plugin-example",
+  "description": "SimplePluginExample",
+  "dependencies": [],
+  "config": {
+    "routesUI": [
+      { "lang": "en", "routerLink": "test", "label": "test" }
+    ]
+  },
+  "externalUrl": null,
+  "configuration": null
+}
