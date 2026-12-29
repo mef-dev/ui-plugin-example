@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'simple-plugin-example',
-  template: '<router-outlet></router-outlet>',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  title = 'simple-plugin-example';
-}
+export class AppComponent {}

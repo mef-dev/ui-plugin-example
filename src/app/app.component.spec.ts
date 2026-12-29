@@ -1,29 +1,24 @@
+import { APP_BASE_HREF, PlatformLocation } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
+import { routes } from './app.routes';
 
-describe('AppComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [RouterTestingModule],
-    declarations: [AppComponent]
-  }));
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have as title 'simple-plugin-example'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('simple-plugin-example');
-  });
-
-  it('should render title', () => {
+describe('Hosted plugin', () => {
+  it('redirects to the test route under the host base path without a local profile', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        { provide: APP_BASE_HREF, useValue: '/console/plugins/sales/simple-plugin-example/' },
+      ],
+    });
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('simple-plugin-example app is running!');
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    expect(router.url).toBe('/test');
+    expect(TestBed.inject(PlatformLocation).pathname).toBe('/console/plugins/sales/simple-plugin-example/test');
+    expect(fixture.nativeElement.textContent.trim()).toBe('test works!');
   });
 });
